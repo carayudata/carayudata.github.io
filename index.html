@@ -1,235 +1,696 @@
-<!-- Generated with Claude -->
-
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Business Analytics Portfolio</title>
+    <meta
+      name="description"
+      content="Cara Yu's business analytics portfolio, featuring SQL, Python, BI, product analytics, and player insights projects."
+    />
+    <title>Cara Yu | Business Analytics Portfolio</title>
 
     <style>
-      /* ============================================================
-       BASIC STYLES — students can tweak colors/fonts here
-       ============================================================ */
+      :root {
+        --ink: #172033;
+        --muted: #5d6678;
+        --paper: #f6f4fb;
+        --card: rgba(255, 255, 255, 0.88);
+        --line: #ded9ea;
+        --violet: #6d4aff;
+        --violet-dark: #4d2ed0;
+        --rose: #d84f8b;
+        --navy: #11182a;
+        --shadow: 0 18px 50px rgba(38, 25, 74, 0.1);
+      }
+
       * {
         box-sizing: border-box;
         margin: 0;
         padding: 0;
       }
 
+      html {
+        scroll-behavior: smooth;
+      }
+
       body {
-        font-family: Arial, Helvetica, sans-serif;
-        color: #222;
-        background: #f7f7f7;
-        line-height: 1.5;
+        min-width: 320px;
+        font-family:
+          Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 8% 8%, rgba(109, 74, 255, 0.12), transparent 30%),
+          radial-gradient(circle at 92% 18%, rgba(216, 79, 139, 0.1), transparent 28%),
+          var(--paper);
+        line-height: 1.6;
       }
 
-      .container {
-        max-width: 900px;
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .site-nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 1120px;
         margin: 0 auto;
-        padding: 40px 20px;
+        padding: 20px 28px;
+        background: rgba(246, 244, 251, 0.82);
+        border-bottom: 1px solid rgba(222, 217, 234, 0.8);
+        backdrop-filter: blur(14px);
       }
 
-      /* ---------- HEADER (photo + name + subheading) ---------- */
-      header {
-        text-align: center;
+      .brand {
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 650;
+      }
+
+      .nav-links a:hover {
+        color: var(--violet-dark);
+      }
+
+      .page {
+        width: min(1120px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 56px;
+        align-items: center;
+        min-height: 620px;
+        padding: 76px 0 64px;
+      }
+
+      .eyebrow,
+      .section-kicker {
+        color: var(--violet-dark);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 760px;
+        margin: 14px 0 22px;
+        font-size: clamp(48px, 7vw, 82px);
+        line-height: 0.98;
+        letter-spacing: -0.055em;
+      }
+
+      .gradient-text {
+        color: transparent;
+        background: linear-gradient(110deg, var(--violet), var(--rose));
+        background-clip: text;
+        -webkit-background-clip: text;
+      }
+
+      .hero-copy {
+        max-width: 690px;
+        color: var(--muted);
+        font-size: 19px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        padding: 0 20px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.72);
+        font-size: 14px;
+        font-weight: 750;
+        transition: transform 160ms ease, box-shadow 160ms ease;
+      }
+
+      .button.primary {
+        color: #fff;
+        background: var(--navy);
+        border-color: var(--navy);
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(42, 28, 79, 0.14);
+      }
+
+      .identity-card {
+        position: relative;
+        overflow: hidden;
+        padding: 34px;
+        color: #fff;
+        background: var(--navy);
+        border-radius: 30px;
+        box-shadow: var(--shadow);
+      }
+
+      .identity-card::after {
+        position: absolute;
+        right: -70px;
+        bottom: -90px;
+        width: 220px;
+        height: 220px;
+        content: "";
+        background: linear-gradient(135deg, var(--violet), var(--rose));
+        border-radius: 50%;
+        opacity: 0.7;
+        filter: blur(6px);
+      }
+
+      .monogram {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        width: 118px;
+        height: 118px;
+        margin-bottom: 50px;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        background: linear-gradient(135deg, rgba(109, 74, 255, 0.95), rgba(216, 79, 139, 0.9));
+        font-size: 38px;
+        font-weight: 850;
+        letter-spacing: -0.05em;
+      }
+
+      .identity-card h2,
+      .identity-card p {
+        position: relative;
+        z-index: 1;
+      }
+
+      .identity-card h2 {
+        font-size: 28px;
+        letter-spacing: -0.03em;
+      }
+
+      .identity-card p {
+        margin-top: 8px;
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 15px;
+      }
+
+      section {
+        padding: 80px 0;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
         margin-bottom: 30px;
       }
 
-      /* Empty space for photo — replace with your own <img> if you like */
-      .photo {
-        width: 140px;
-        height: 140px;
-        border-radius: 50%;
-        background: #ddd;
-        border: 2px dashed #aaa;
-        margin: 0 auto 16px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #888;
-        font-size: 13px;
+      .section-heading h2 {
+        max-width: 700px;
+        margin-top: 8px;
+        font-size: clamp(32px, 5vw, 48px);
+        line-height: 1.08;
+        letter-spacing: -0.045em;
       }
 
-      header h1 {
-        font-size: 28px;
-        margin-bottom: 6px;
-      } /* NAME */
-      header p {
-        font-size: 16px;
-        color: #555;
-      } /* EXPERIENCES */
-
-      /* ---------- TABS ---------- */
-      .tabs {
-        display: flex;
-        justify-content: center;
-        gap: 10px;
-        margin-bottom: 24px;
+      .section-note {
+        max-width: 310px;
+        color: var(--muted);
+        font-size: 14px;
       }
 
-      .tab-button {
-        padding: 10px 22px;
-        border: 1px solid #ccc;
-        background: #fff;
-        cursor: pointer;
-        font-size: 15px;
-        border-radius: 4px;
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 22px;
       }
 
-      .tab-button.active {
-        background: #2c3e50;
-        color: #fff;
-        border-color: #2c3e50;
-      }
-
-      /* ---------- TAB CONTENT ---------- */
-      .tab-content {
-        display: none;
-      }
-      .tab-content.active {
-        display: block;
+      .panel,
+      .project-card,
+      .experience-card {
+        border: 1px solid var(--line);
+        background: var(--card);
+        box-shadow: var(--shadow);
       }
 
       .panel {
-        background: #fff;
-        border: 1px solid #eee;
-        border-radius: 6px;
-        padding: 24px;
+        padding: 32px;
+        border-radius: 24px;
       }
 
-      /* ---------- PROJECT CARDS (1 x 3 grid) ---------- */
-      .cards {
+      .panel h3 {
+        margin-bottom: 14px;
+        font-size: 20px;
+        letter-spacing: -0.025em;
+      }
+
+      .panel p {
+        color: var(--muted);
+      }
+
+      .skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 20px;
+      }
+
+      .skill {
+        padding: 7px 12px;
+        color: var(--violet-dark);
+        border: 1px solid rgba(109, 74, 255, 0.2);
+        border-radius: 999px;
+        background: rgba(109, 74, 255, 0.07);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .education-list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .education-item {
+        padding-left: 18px;
+        border-left: 3px solid var(--violet);
+      }
+
+      .education-item strong {
+        display: block;
+      }
+
+      .education-item span {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .experience-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
+        gap: 18px;
       }
 
-      .card {
-        border: 1px solid #eee;
-        border-radius: 6px;
-        overflow: hidden;
-        background: #fff;
+      .experience-card {
+        padding: 26px;
+        border-radius: 22px;
       }
 
-      /* Empty space for project photo */
-      .card-photo {
-        height: 120px;
-        background: #ddd;
-        border-bottom: 1px dashed #aaa;
+      .experience-card .number {
+        display: inline-grid;
+        width: 34px;
+        height: 34px;
+        margin-bottom: 34px;
+        place-items: center;
+        color: #fff;
+        background: var(--violet);
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .experience-card h3 {
+        font-size: 19px;
+        letter-spacing: -0.02em;
+      }
+
+      .experience-card .company {
+        margin: 4px 0 12px;
+        color: var(--rose);
+        font-size: 13px;
+        font-weight: 750;
+      }
+
+      .experience-card p {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .project-card {
+        display: flex;
+        min-height: 320px;
+        padding: 26px;
+        flex-direction: column;
+        border-radius: 22px;
+        transition: transform 160ms ease;
+      }
+
+      .project-card:hover {
+        transform: translateY(-4px);
+      }
+
+      .project-label {
+        align-self: flex-start;
+        padding: 6px 10px;
+        color: var(--violet-dark);
+        border-radius: 999px;
+        background: rgba(109, 74, 255, 0.09);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .project-card h3 {
+        margin: 32px 0 12px;
+        font-size: 22px;
+        line-height: 1.2;
+        letter-spacing: -0.03em;
+      }
+
+      .project-card p {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .project-tools {
+        margin-top: auto;
+        padding-top: 26px;
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 750;
+      }
+
+      .contact {
         display: flex;
         align-items: center;
-        justify-content: center;
-        color: #888;
-        font-size: 12px;
+        justify-content: space-between;
+        gap: 30px;
+        margin: 70px 0;
+        padding: 44px;
+        color: #fff;
+        background: linear-gradient(120deg, var(--navy), #25204a);
+        border-radius: 28px;
+        box-shadow: var(--shadow);
       }
 
-      .card-text {
-        padding: 14px;
-      }
-      .card-text h3 {
-        font-size: 16px;
-        margin-bottom: 6px;
-      }
-      .card-text p {
-        font-size: 14px;
-        color: #555;
+      .contact h2 {
+        max-width: 650px;
+        font-size: clamp(28px, 4vw, 42px);
+        line-height: 1.1;
+        letter-spacing: -0.04em;
       }
 
-      /* ---------- MOBILE: stack cards vertically ---------- */
-      @media (max-width: 640px) {
-        .cards {
+      .contact p {
+        margin-top: 10px;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .contact .button {
+        flex: 0 0 auto;
+        color: var(--navy);
+        background: #fff;
+        border-color: #fff;
+      }
+
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 28px 0 42px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+      }
+
+      @media (max-width: 860px) {
+        .hero,
+        .about-grid {
           grid-template-columns: 1fr;
+        }
+
+        .hero {
+          gap: 30px;
+          min-height: auto;
+        }
+
+        .identity-card {
+          max-width: 520px;
+        }
+
+        .experience-grid,
+        .projects-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .section-heading {
+          align-items: start;
+          flex-direction: column;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .site-nav {
+          padding: 16px 20px;
+        }
+
+        .nav-links a:not(:last-child) {
+          display: none;
+        }
+
+        .page {
+          width: min(100% - 28px, 1120px);
+        }
+
+        .hero {
+          padding-top: 54px;
+        }
+
+        .experience-grid,
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .contact,
+        footer {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .contact {
+          padding: 32px 26px;
         }
       }
     </style>
   </head>
 
   <body>
-    <div class="container">
-      <!-- ============================================================
-         HEADER: photo, name, experiences
-         ============================================================ -->
-      <header>
-        <!-- Replace this div with <img src="your-photo.jpg" class="photo"> -->
-        <div class="photo">Photo</div>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a class="brand" href="#top">Cara Yu</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="https://github.com/carayudata" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </nav>
 
-        <h1>Your Name</h1>
-        <p>Business Analyst · SQL · Python · Tableau</p>
+    <main id="top" class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Business Analytics • Montreal, Canada</p>
+          <h1>
+            Turning data into
+            <span class="gradient-text">better product decisions.</span>
+          </h1>
+          <p class="hero-copy">
+            I’m Cara Yu, a McGill Master of Management in Analytics candidate
+            interested in product analytics, player insights, live operations,
+            monetization, and business intelligence.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#projects">Explore my projects</a>
+            <a class="button" href="https://github.com/carayudata" target="_blank" rel="noreferrer">View GitHub</a>
+          </div>
+        </div>
+
+        <aside class="identity-card" aria-label="Cara Yu profile summary">
+          <div class="monogram" aria-hidden="true">CY</div>
+          <h2>Cara Yu</h2>
+          <p>SQL • Python • Tableau • Power BI</p>
+          <p>Open to Summer 2027 analytics opportunities.</p>
+        </aside>
       </header>
 
-      <!-- ============================================================
-         TABS
-         ============================================================ -->
-      <div class="tabs">
-        <button class="tab-button active" onclick="showTab('about')">
-          About Me
-        </button>
-        <button class="tab-button" onclick="showTab('projects')">
-          Projects
-        </button>
-      </div>
-
-      <!-- ---------- TAB 1: ABOUT ME ---------- -->
-      <div id="about" class="tab-content active">
-        <div class="panel">
-          <p>
-            Write a short introduction about yourself here — your background,
-            skills, and what kind of business analytics role you're looking for.
+      <section id="about">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">About</p>
+            <h2>Business context meets analytical thinking.</h2>
+          </div>
+          <p class="section-note">
+            I enjoy connecting customer or player behavior with decisions that
+            teams can actually act on.
           </p>
         </div>
-      </div>
 
-      <!-- ---------- TAB 2: PROJECTS ---------- -->
-      <div id="projects" class="tab-content">
-        <div class="cards">
-          <!-- CARD 1 -->
-          <div class="card">
-            <div class="card-photo">Project Image</div>
-            <div class="card-text">
-              <h3>Project Title</h3>
-              <p>Short description of what you did and the tools you used.</p>
+        <div class="about-grid">
+          <article class="panel">
+            <h3>My focus</h3>
+            <p>
+              With a background in international business and economics, I’m
+              building the technical toolkit to investigate product performance,
+              communicate insights clearly, and support evidence-based decisions.
+              I’m especially interested in analytics roles within the games and
+              digital product industries.
+            </p>
+            <div class="skills" aria-label="Skills">
+              <span class="skill">SQL</span>
+              <span class="skill">Python</span>
+              <span class="skill">Tableau</span>
+              <span class="skill">Power BI</span>
+              <span class="skill">Excel</span>
+              <span class="skill">Statistics</span>
+              <span class="skill">A/B Testing</span>
+              <span class="skill">Data Storytelling</span>
             </div>
-          </div>
+          </article>
 
-          <!-- CARD 2 -->
-          <div class="card">
-            <div class="card-photo">Project Image</div>
-            <div class="card-text">
-              <h3>Project Title</h3>
-              <p>Short description of what you did and the tools you used.</p>
+          <article class="panel">
+            <h3>Education</h3>
+            <div class="education-list">
+              <div class="education-item">
+                <strong>McGill University</strong>
+                <span>Master of Management in Analytics</span>
+              </div>
+              <div class="education-item">
+                <strong>University of Nottingham Ningbo China</strong>
+                <span>BSc International Business &amp; Economics</span>
+              </div>
             </div>
-          </div>
+          </article>
+        </div>
+      </section>
 
-          <!-- CARD 3 -->
-          <div class="card">
-            <div class="card-photo">Project Image</div>
-            <div class="card-text">
-              <h3>Project Title</h3>
-              <p>Short description of what you did and the tools you used.</p>
-            </div>
+      <section id="experience">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Experience</p>
+            <h2>Experience across growth, marketing, and customer operations.</h2>
           </div>
         </div>
-      </div>
-    </div>
 
-    <!-- ============================================================
-       SIMPLE TAB SWITCHING SCRIPT
-       ============================================================ -->
-    <script>
-      function showTab(id) {
-        // hide all tab contents
-        document.querySelectorAll(".tab-content").forEach(function (el) {
-          el.classList.remove("active");
-        });
-        // remove active state from all buttons
-        document.querySelectorAll(".tab-button").forEach(function (btn) {
-          btn.classList.remove("active");
-        });
-        // show the selected tab + highlight the clicked button
-        document.getElementById(id).classList.add("active");
-        event.target.classList.add("active");
-      }
-    </script>
+        <div class="experience-grid">
+          <article class="experience-card">
+            <span class="number">01</span>
+            <h3>Digital Commerce</h3>
+            <p class="company">Three Sheep</p>
+            <p>
+              Developed exposure to performance-driven digital commerce and the
+              relationship between content, audience behavior, and business outcomes.
+            </p>
+          </article>
+
+          <article class="experience-card">
+            <span class="number">02</span>
+            <h3>Marketing Analytics</h3>
+            <p class="company">Shanghai Jungle</p>
+            <p>
+              Worked with KOL and campaign performance information, strengthening
+              my interest in ROI measurement and data-informed marketing decisions.
+            </p>
+          </article>
+
+          <article class="experience-card">
+            <span class="number">03</span>
+            <h3>CRM Operations</h3>
+            <p class="company">HUAAN</p>
+            <p>
+              Gained experience with structured customer information and the role
+              of reliable data in supporting client communication and operations.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Selected projects</p>
+            <h2>Projects built around practical business questions.</h2>
+          </div>
+          <p class="section-note">
+            Current academic projects and research; detailed repositories will be
+            added as the work is completed.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <span class="project-label">Database design</span>
+            <h3>Configurable Document Platform</h3>
+            <p>
+              Designed a relational data model and SQL implementation for projects,
+              configurable options, document hierarchies, and immutable version snapshots.
+            </p>
+            <p class="project-tools">SQL • ER Modeling • Database Design</p>
+          </article>
+
+          <article class="project-card">
+            <span class="project-label">Data pipeline</span>
+            <h3>Financial Market Data Workflow</h3>
+            <p>
+              Evaluated an Alpha Vantage data collection workflow, including API
+              call requirements, cost considerations, retry volume, and long-term sustainability.
+            </p>
+            <p class="project-tools">Python • APIs • Data Collection</p>
+          </article>
+
+          <article class="project-card">
+            <span class="project-label">Consumer research</span>
+            <h3>AI Companion Market Research</h3>
+            <p>
+              Explored user needs and business implications in female-oriented AI
+              companion products, connecting emerging technology with consumer behavior.
+            </p>
+            <p class="project-tools">Research • Consumer Insights • AI Products</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact" aria-label="Contact">
+        <div>
+          <h2>Interested in analytics that makes digital products better.</h2>
+          <p>Montreal-based and open to Summer 2027 opportunities.</p>
+        </div>
+        <a class="button" href="https://github.com/carayudata" target="_blank" rel="noreferrer">Connect on GitHub</a>
+      </section>
+    </main>
+
+    <footer class="page">
+      <span>© 2026 Cara Yu</span>
+      <span>Built with HTML, CSS, and curiosity.</span>
+    </footer>
   </body>
 </html>
