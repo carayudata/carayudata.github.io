@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Cara Yu's business analytics portfolio, featuring SQL, Python, BI, product analytics, and player insights projects."
+      content="Cara Yu's analytics portfolio, featuring product analytics, player insights, gaming, entertainment, SQL, Python, and business intelligence projects."
     />
     <title>Cara Yu | Business Analytics Portfolio</title>
 
@@ -184,20 +184,18 @@
         filter: blur(6px);
       }
 
-      .monogram {
+      .profile-photo {
         position: relative;
         z-index: 1;
-        display: grid;
-        width: 118px;
-        height: 118px;
-        margin-bottom: 50px;
-        place-items: center;
-        border: 1px solid rgba(255, 255, 255, 0.3);
+        display: block;
+        width: 132px;
+        height: 132px;
+        margin-bottom: 38px;
+        object-fit: cover;
+        object-position: center 24%;
+        border: 3px solid rgba(255, 255, 255, 0.72);
         border-radius: 50%;
-        background: linear-gradient(135deg, rgba(109, 74, 255, 0.95), rgba(216, 79, 139, 0.9));
-        font-size: 38px;
-        font-weight: 850;
-        letter-spacing: -0.05em;
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
       }
 
       .identity-card h2,
@@ -276,7 +274,24 @@
         display: flex;
         flex-wrap: wrap;
         gap: 9px;
+        margin-top: 12px;
+      }
+
+      .focus-areas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
         margin-top: 20px;
+      }
+
+      .focus-area {
+        padding: 7px 12px;
+        color: #a43670;
+        border: 1px solid rgba(216, 79, 139, 0.22);
+        border-radius: 999px;
+        background: rgba(216, 79, 139, 0.07);
+        font-size: 13px;
+        font-weight: 750;
       }
 
       .skill {
@@ -475,8 +490,12 @@
           padding: 16px 20px;
         }
 
-        .nav-links a:not(:last-child) {
+        .nav-links .nav-section {
           display: none;
+        }
+
+        .nav-links {
+          gap: 14px;
         }
 
         .page {
@@ -509,9 +528,10 @@
     <nav class="site-nav" aria-label="Primary navigation">
       <a class="brand" href="#top">Cara Yu</a>
       <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
+        <a class="nav-section" href="#about">About</a>
+        <a class="nav-section" href="#experience">Experience</a>
+        <a class="nav-section" href="#projects">Projects</a>
+        <a href="https://www.linkedin.com/in/cara-yu-20434a24b/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
         <a href="https://github.com/carayudata" target="_blank" rel="noreferrer">GitHub ↗</a>
       </div>
     </nav>
@@ -527,16 +547,17 @@
           <p class="hero-copy">
             I’m Cara Yu, a McGill Master of Management in Analytics candidate
             interested in product analytics, player insights, live operations,
-            monetization, and business intelligence.
+            monetization, and business intelligence across gaming,
+            entertainment, and consumer digital products.
           </p>
           <div class="hero-actions">
             <a class="button primary" href="#projects">Explore my projects</a>
-            <a class="button" href="https://github.com/carayudata" target="_blank" rel="noreferrer">View GitHub</a>
+            <a class="button" href="https://www.linkedin.com/in/cara-yu-20434a24b/" target="_blank" rel="noreferrer">View LinkedIn</a>
           </div>
         </div>
 
         <aside class="identity-card" aria-label="Cara Yu profile summary">
-          <div class="monogram" aria-hidden="true">CY</div>
+          <img class="profile-photo" src="IMG_2493.JPG" alt="Portrait of Cara Yu" />
           <h2>Cara Yu</h2>
           <p>SQL • Python • Tableau • Power BI</p>
           <p>Open to Summer 2027 analytics opportunities.</p>
@@ -562,9 +583,15 @@
               With a background in international business and economics, I’m
               building the technical toolkit to investigate product performance,
               communicate insights clearly, and support evidence-based decisions.
-              I’m especially interested in analytics roles within the games and
-              digital product industries.
+              I’m especially interested in analytics roles across gaming,
+              entertainment, and consumer digital products, including streaming
+              and other digital media platforms.
             </p>
+            <div class="focus-areas" aria-label="Focus areas">
+              <span class="focus-area">Product Analytics</span>
+              <span class="focus-area">Gaming &amp; Entertainment</span>
+              <span class="focus-area">Consumer Digital Products</span>
+            </div>
             <div class="skills" aria-label="Skills">
               <span class="skill">SQL</span>
               <span class="skill">Python</span>
@@ -681,10 +708,10 @@
 
       <section class="contact" aria-label="Contact">
         <div>
-          <h2>Interested in analytics that makes digital products better.</h2>
+          <h2>Interested in analytics that improve games, entertainment experiences, and digital products.</h2>
           <p>Montreal-based and open to Summer 2027 opportunities.</p>
         </div>
-        <a class="button" href="https://github.com/carayudata" target="_blank" rel="noreferrer">Connect on GitHub</a>
+        <a class="button" href="https://www.linkedin.com/in/cara-yu-20434a24b/" target="_blank" rel="noreferrer">Connect on LinkedIn</a>
       </section>
     </main>
 
