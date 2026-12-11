@@ -189,6 +189,42 @@
         font-size: 14px;
       }
 
+      /* ---------- FEATURED PROJECT ---------- */
+      .featured {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 28px;
+        align-items: center;
+        margin-bottom: 18px;
+        padding: 26px;
+        border: 1px solid #cfe8f8;
+        border-left: 6px solid #168ff2;
+        border-radius: 10px;
+        background: white;
+      }
+
+      .featured h3 {
+        margin: 8px 0;
+        font-size: 24px;
+      }
+
+      .featured p {
+        color: #53657a;
+      }
+
+      .featured img {
+        width: 100%;
+        border-radius: 6px;
+      }
+
+      .featured .button.primary {
+        display: inline-block;
+        margin-top: 6px;
+        color: white;
+        background: #168ff2;
+        border-color: #168ff2;
+      }
+
       .card-label {
         color: #168ff2;
         font-size: 12px;
@@ -213,6 +249,7 @@
         }
 
         .intro,
+        .featured,
         .about-grid,
         .card-grid {
           grid-template-columns: 1fr;
@@ -305,6 +342,8 @@
                 <span class="skill">Python</span>
                 <span class="skill">Tableau</span>
                 <span class="skill">Power BI</span>
+                <span class="skill">NLP</span>
+                <span class="skill">Machine Learning</span>
                 <span class="skill">Excel</span>
               </div>
             </div>
@@ -348,6 +387,23 @@
         <!-- The project cards use the same card style as experience. -->
         <section id="projects">
           <h2>Projects</h2>
+
+          <!-- Featured case study with its own page. -->
+          <article class="featured">
+            <div>
+              <span class="card-label">Player Insights · Text Analytics</span>
+              <h3>Who Gets Blamed? Gender Polarization in the Genshin Impact Community</h3>
+              <p>
+                Scraped and coded about 35,000 Bilibili and Xiaohongshu comments
+                around four releases to tell gender backlash from product backlash.
+                Built a 21-rule codebook, validated LLM labels with blind human
+                coding (κ = 0.81), and reached macro-F1 0.83 on a release the
+                model never saw.
+              </p>
+              <a class="button primary" href="projects/genshin/">Read the case study</a>
+            </div>
+            <a href="projects/genshin/"><img src="projects/genshin/img/fig1.png" alt="Gender-framed comment share by release and platform" /></a>
+          </article>
 
           <div class="card-grid">
             <article class="card">

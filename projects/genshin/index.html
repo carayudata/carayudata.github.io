@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Gets Blamed? Genshin Impact player insights | Cara Yu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a researcher's portfolio, calm and exact
+   IDEA an insights brief handed to a game studio: finding first, evidence, then what to do
+   PICTURE the gender-frame signal climbing from 2% to 21% across releases, drawn large
+   COLOUR white ground, ink, deep indigo band, orange signal, blue for the calm baseline
+   TYPE Sora display + Inter text
+   LAYOUT indigo band: name and role over the signal chart; then case study sections full width; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1320);--ink:light-dark(#14161c,#e9ebf2);--mute:light-dark(#545a68,#a8aebd);--line:light-dark(#e3e5ec,#2a3044);--ind:#1d2b53;--ind2:light-dark(#eef1f8,#161c2e);--or:#f3742f;--bl:#2680e0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:14px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+img{max-width:100%;display:block}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--ind);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(36px,5vw,52px)}
+.role{font-size:19px;color:#ffd2b8;margin:10px 0 18px;font-weight:600}
+.hero p{color:#dfe4f3}
+.back{display:inline-block;color:#ffd2b8;text-decoration:none;font-weight:600;margin-bottom:18px}
+.back:hover{text-decoration:underline}
+.nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px}
+.nav a{color:#fff;text-decoration:none;border-bottom:2px solid var(--or);padding:6px 0;font-weight:500}
+.sig h3{color:#fff;font-size:20px}
+.sig .sub{color:#c3cae0;font-size:14px;margin-bottom:16px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4em;gap:12px;align-items:center;margin:12px 0}
+.row .lab{font-size:15px;color:#dfe4f3;line-height:1.25}
+.row .lab small{display:block;color:#9aa4c4;font-size:13px}
+.track{height:34px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}
+.bar{height:100%;background:var(--or);transform-origin:left;animation:grow 1s ease-out both}
+.bar.calm{background:var(--bl)}
+.val{font:700 20px Sora,sans-serif;text-align:right;white-space:nowrap}
+@keyframes grow{from{transform:scaleX(0)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <a class="back" href="../../">← Cara Yu · portfolio</a>
+      <h1>Who gets blamed?</h1>
+      <div class="role">Player insights case study · text analytics</div>
+      <p>Can a game studio tell from comments whether a backlash is about gender or about the product, who it targets, and whether it signals churn? I studied about 35,000 comments around four Genshin Impact releases to find out.</p>
+      <p>As a native Chinese speaker who knows these communities, I could read the slang that standard tools miss.</p>
+      <nav class="nav"><a href="#case">Case study</a><a href="#method">Method</a><a href="#findings">Findings</a><a href="#recs">Recommendations</a><a href="#skills">Skills</a></nav>
+    </div>
+    <div class="sig" aria-label="Gender-framed comments by release on Bilibili">
+      <h3>When is a backlash about gender, not the product?</h3>
+      <div class="sub">Share of Bilibili comments framed through gender, by release (model-scored, 32,447 comments)</div>
+      <div id="sig"></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.case{border-bottom:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px;margin:22px 0 6px}
+.fact{border-top:3px solid var(--ind);padding-top:10px}
+:root[data-theme=dark] .fact,.fact{border-top-color:light-dark(var(--ind),#8fa3e0)}
+.fact b{display:block;font:700 clamp(24px,3vw,32px)/1.1 Sora,sans-serif}
+.fact span{font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.tag{display:inline-block;font-size:13px;background:var(--ind2);padding:3px 10px;border-radius:20px;margin:0 6px 6px 0}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band case" id="case">
+  <div class="wrap">
+    <h2>Gender backlash in China's Genshin Impact community</h2>
+    <p style="color:var(--mute)">Text analytics project · INSY 669 · December 2026 · solo project</p>
+    <div class="two">
+      <div>
+        <h3>The business problem</h3>
+        <p>Genshin Impact earns most of its revenue from limited character banners, so every new character is a product launch. Some releases split the community along gender lines. A product backlash (weak writing, a balance change) needs product fixes; a gender backlash needs moderation and protection of the players being attacked. Sentiment filters can't tell the two apart, and they don't say who is being targeted.</p>
+      </div>
+      <div>
+        <h3>Research questions</h3>
+        <p><b>RQ1</b> Does gendered talk rise after controversial releases, against a calm baseline?<br><b>RQ2</b> Who is targeted: the company, characters or other players?<br><b>RQ3</b> Does the conflict show up as quit talk or as defence of the game?<br>Plus: does Bilibili behave like Xiaohongshu?</p>
+      </div>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>35,796</b><span>Bilibili comments scraped from 22 videos</span></div>
+      <div class="fact"><b>2,514</b><span>Xiaohongshu notes and comments</span></div>
+      <div class="fact"><b>1,761</b><span>comments hand-coded or human-validated</span></div>
+      <div class="fact"><b>κ = 0.81</b><span>human–LLM agreement on gender frame</span></div>
+      <div class="fact"><b>0.83</b><span>macro-F1 on a controversy the model never saw</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px 28px;margin-top:8px}
+.step h3{display:flex;gap:10px;align-items:baseline}
+.step h3 i{font-style:normal;color:var(--or);font-family:Sora,sans-serif}
+.step p{font-size:15.5px}
+</style>
+<section class="band" id="method">
+  <div class="wrap">
+    <h2>Method: a coding scheme a studio could reuse</h2>
+    <p>Four periods: a calm baseline (versions 4.6–4.7); 4.8, an event story pairing Nilou and Scaramouche plus a Neuvillette nerf; Natlan, a region launch with very few new male characters; and Lauma, a debate over a new female character's design.</p>
+    <div class="steps">
+      <div class="step"><h3><i>→</i>Collect</h3><p>Wrote a Python scraper for Bilibili's public comment API (rate limits, resumable runs, fixed 60-day windows). User IDs replaced with salted hashes; no usernames stored. Xiaohongshu data commissioned and cleaned.</p></div>
+      <div class="step"><h3><i>→</i>Define</h3><p>Built a codebook through five versions: discourse type (gender attack, sexual rumour, quit, criticism, defence, neutral), target, and a yes/no gender frame. 21 decision rules and a 57-term slang glossary from my own knowledge of the community.</p></div>
+      <div class="step"><h3><i>→</i>Label and validate</h3><p>Stratified sample with rare classes over-sampled. An LLM pre-labelled every item; labels were frozen, then I coded 199 blind for Cohen's kappa (0.81 frame, 0.65 target, 0.61 type). Every gender-attack and sexual-rumour label was checked by hand.</p></div>
+      <div class="step"><h3><i>→</i>Model</h3><p>Compared TF-IDF + logistic regression and SVM, sentence embeddings + LR, and fine-tuned RoBERTa. Trained on three events and tested on Lauma, mirroring how a studio would use it on its next release. Tuned with event-grouped cross-validation.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.finds{background:var(--ind2)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,3vw,40px);margin-top:18px}
+figure{margin:0}
+figure img{background:#fff;border:1px solid var(--line);border-radius:4px;padding:6px}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.fnd h3{font-size:20px}
+@media(max-width:820px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band finds" id="findings">
+  <div class="wrap">
+    <h2>Findings</h2>
+    <div class="fgrid">
+      <div class="fnd">
+        <h3>The signal separates gender controversies from product ones</h3>
+        <p>Gender-framed comments rose from 2.2% at baseline to 11.3% for Natlan and 20.7% for Lauma. The 4.8 backlash stayed at 4.1%: players were angry about the story and a balance change, not about gender. Xiaohongshu followed the same order but reacted more to 4.8.</p>
+        <figure><img src="img/fig1.png" alt="Bar chart of gender-framed comment share by release on Bilibili and Xiaohongshu" loading="lazy"><figcaption>Xiaohongshu was scored by a Bilibili-trained model, so treat it as indicative.</figcaption></figure>
+      </div>
+      <div class="fnd">
+        <h3>The target moved from the company to other players</h3>
+        <p>In 4.8, 17 of 27 gender attacks and sexual rumours targeted the company and writers. In Lauma, 21 of 35 targeted female players. Toxicity was similar, but player-on-player hostility does more damage to a community.</p>
+        <figure><img src="img/fig2.png" alt="Stacked bars showing targets of gender attacks and sexual rumours in 4.8 and Lauma" loading="lazy"><figcaption>Hand-checked labels. Natlan and baseline counts are too small to show.</figcaption></figure>
+      </div>
+      <div class="fnd">
+        <h3>Quit talk is about the product; defence is gendered</h3>
+        <p>Quit talk peaked in 4.8 (5.3% vs 1.9% baseline), but only 5 of 54 quit comments used a gender frame. Defence of the game rose to 10.2% in Lauma, and 65% of it was gendered. "Selling my account" memes were coded as criticism so they wouldn't overstate churn.</p>
+        <figure><img src="img/fig3.png" alt="Bar chart of quit talk and defence talk shares by release" loading="lazy"><figcaption>Coded sample over-weights keyword hits: compare releases, not levels.</figcaption></figure>
+      </div>
+      <div class="fnd">
+        <h3>Simple embeddings beat fine-tuning on a new event</h3>
+        <p>Embeddings + LR detected the gender frame on unseen Lauma comments at macro-F1 0.83; RoBERTa overfit the training events (0.58 in-event, 0.38 on Lauma for the 4-class task). Fine-grained attacks did not transfer: insults are coded and change with every controversy.</p>
+        <figure><img src="img/fig4.png" alt="Horizontal bars of macro-F1 by model for gender frame and 4-class type" loading="lazy"><figcaption>Train: 4.8, Natlan, baseline (989 comments). Test: Lauma (422).</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.recs ol{margin:8px 0 0;padding-left:1.3em;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 40px}
+.recs li{padding-left:4px}
+.recs li b{display:block;font-family:Sora,sans-serif;margin-bottom:2px}
+.lim{margin-top:28px;border-left:3px solid var(--or);padding-left:16px}
+@media(max-width:700px){.recs ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band recs" id="recs">
+  <div class="wrap">
+    <h2>What I'd tell the studio</h2>
+    <ol>
+      <li><b>Run an early-warning indicator</b>Score comments on every new trailer daily. A sustained move from about 2% toward 10% gender-framed flags a gender controversy; rising criticism without it flags a product problem.</li>
+      <li><b>Keep humans on the slang</b>Maintain a shared glossary, update it every patch, and route flagged comments to moderators. The glossary also feeds the next model.</li>
+      <li><b>Match the response to the target</b>A product backlash calls for story or balance fixes and developer communication. Player-on-player attacks call for moderation and visible protection of the targeted group.</li>
+      <li><b>Read churn from behaviour, not memes</b>Quit talk is mostly about the product and often a joke. Watch both platforms: Xiaohongshu reacted more strongly to 4.8.</li>
+    </ol>
+    <div class="lim">
+      <h3>Limits and next steps</h3>
+      <p>Commenters are a vocal minority, not all players. One annotator worked with an LLM, the rare classes are small (50 attacks, 16 rumours), and models were tested on one unseen event. Next: link the signal to active-user and revenue data, rotate the test event, and add a second annotator.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.skills{background:var(--ind2)}
+.skt{width:100%;border-collapse:collapse;margin-top:10px}
+.skt th,.skt td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.skt th{font-size:14px;color:var(--mute);font-weight:600}
+.skt td:first-child{font-weight:600;white-space:nowrap}
+.ok{color:light-dark(#1b7a3d,#6fd394);font-weight:600}
+.next{color:light-dark(#b0480f,#ffab7a);font-weight:600}
+.tools{margin-top:22px}
+</style>
+<section class="band skills" id="skills">
+  <div class="wrap">
+    <h2>Skills this work shows, and what comes next</h2>
+    <div class="scroll"><table class="skt stack">
+      <thead><tr><th>Skill</th><th>Status</th><th>Evidence</th></tr></thead>
+      <tbody id="skt"></tbody>
+    </table></div>
+    <div class="tools" id="tools"></div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--ind);color:#c3cae0;font-size:14px}
+footer p{max-width:none;margin:0}
+</style>
+<footer class="band">
+  <div class="wrap"><p>Cara Yu · <a href="../../" style="color:#fff">Back to portfolio</a> · <a href="https://www.linkedin.com/in/cara-yu-20434a24b/" style="color:#fff">LinkedIn</a> · Report, notebook and codebook available on request. Comment data is public; no usernames are stored.</p></div>
+</footer>
+
+<script>
+{
+const sig=[["Baseline","4.6–4.7",2.2,1],["4.8","story + nerf",4.1,0],["Natlan","few male characters",11.3,0],["Lauma","character design",20.7,0]];
+const max=22;
+document.getElementById('sig').innerHTML=sig.map(([n,s,v,c])=>`<div class="row"><div class="lab">${n}<small>${s}</small></div><div class="track"><div class="bar${c?' calm':''}" style="width:${v/max*100}%"></div></div><div class="val">${v}%</div></div>`).join('');
+const sk=[
+["Research design","ok","Framed a business question as three RQs with a calm baseline as control"],
+["Data collection","ok","Python scraper for a public API; 35,796 comments, privacy-safe hashing"],
+["Qualitative coding","ok","Five-version codebook, 21 rules, 57-term slang glossary"],
+["Measurement quality","ok","Blind validation with Cohen's kappa; hand review of every rare-class label"],
+["NLP and machine learning","ok","Four models compared under a realistic cross-event test"],
+["Insight to action","ok","Four recommendations a community or live-ops team can use"],
+["Surveys and player interviews","next","Planned: a player segmentation survey and a playtest interview study"],
+["Behavioural and telemetry data","next","Planned: a SQL retention and churn analysis on public game data"],
+["Dashboards","next","Planned: turn the gender-frame signal into a live monitoring dashboard"]];
+document.getElementById('skt').innerHTML=sk.map(([a,s,e])=>`<tr><td>${a}</td><td class="${s}">${s==='ok'?'Shown':'Next'}</td><td>${e}</td></tr>`).join('');
+document.getElementById('tools').innerHTML=["Python","pandas","scikit-learn","Hugging Face transformers","sentence embeddings","Google Colab","LLM-assisted annotation","Cohen's kappa","Mandarin Chinese"].map(t=>`<span class="tag">${t}</span>`).join('');
+}
+</script>
+</body>
+</html>
